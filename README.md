@@ -1,45 +1,161 @@
-Overview
-========
+# 📘Study Guide: Building an End-to-End ETL Pipeline with Airflow and Astro
 
-Welcome to Astronomer! This project was generated after you ran 'astro dev init' using the Astronomer CLI. This readme describes the contents of the project, as well as how to run Apache Airflow on your local machine.
+This repository provides a study guide for understanding and implementing an ETL (Extract, Transform, Load) pipeline using:
 
-Project Contents
-================
+- Apache Airflow for workflow orchestration
 
-Your Astro project contains the following files and folders:
+- Astro (Astronomer.io) for managing Airflow environments
 
-- dags: This folder contains the Python files for your Airflow DAGs. By default, this directory includes one example DAG:
-    - `example_astronauts`: This DAG shows a simple ETL pipeline example that queries the list of astronauts currently in space from the Open Notify API and prints a statement for each astronaut. The DAG uses the TaskFlow API to define tasks in Python, and dynamic task mapping to dynamically print a statement for each astronaut. For more on how this DAG works, see our [Getting started tutorial](https://www.astronomer.io/docs/learn/get-started-with-airflow).
-- Dockerfile: This file contains a versioned Astro Runtime Docker image that provides a differentiated Airflow experience. If you want to execute other commands or overrides at runtime, specify them here.
-- include: This folder contains any additional files that you want to include as part of your project. It is empty by default.
-- packages.txt: Install OS-level packages needed for your project by adding them to this file. It is empty by default.
-- requirements.txt: Install Python packages needed for your project by adding them to this file. It is empty by default.
-- plugins: Add custom or community plugins for your project to this file. It is empty by default.
-- airflow_settings.yaml: Use this local-only file to specify Airflow Connections, Variables, and Pools instead of entering them in the Airflow UI as you develop DAGs in this project.
+- Docker for containerized local development
 
-Deploy Your Project Locally
-===========================
+- PostgreSQL as the target database
 
-Start Airflow on your local machine by running 'astro dev start'.
+It includes short-answer quizzes, essay-style questions, and a glossary of key terms to reinforce your knowledge of data engineering concepts.
 
-This command will spin up five Docker containers on your machine, each for a different Airflow component:
+## 🚀 What You’ll Learn
 
-- Postgres: Airflow's Metadata Database
-- Scheduler: The Airflow component responsible for monitoring and triggering tasks
-- DAG Processor: The Airflow component responsible for parsing DAGs
-- API Server: The Airflow component responsible for serving the Airflow UI and API
-- Triggerer: The Airflow component responsible for triggering deferred tasks
+- Core concepts of ETL pipelines and their role in data engineering
 
-When all five containers are ready the command will open the browser to the Airflow UI at http://localhost:8080/. You should also be able to access your Postgres Database at 'localhost:5432/postgres' with username 'postgres' and password 'postgres'.
+- How to use Apache Airflow DAGs to orchestrate tasks
 
-Note: If you already have either of the above ports allocated, you can either [stop your existing Docker containers or change the port](https://www.astronomer.io/docs/astro/cli/troubleshoot-locally#ports-are-not-available-for-my-local-airflow-webserver).
+- Setting up Astro CLI and Docker for local Airflow environments
 
-Deploy Your Project to Astronomer
-=================================
+- Using Airflow Hooks (HttpHook, PostgresHook) to interact with APIs and databases
 
-If you have an Astronomer account, pushing code to a Deployment on Astronomer is simple. For deploying instructions, refer to Astronomer documentation: https://www.astronomer.io/docs/astro/deploy-code/
+- Configuring connections in the Airflow UI for APIs and databases
 
-Contact
-=======
+- Running and validating pipelines in PostgreSQL (with tools like DBeaver)
 
-The Astronomer CLI is maintained with love by the Astronomer team. To report a bug or suggest a change, reach out to our support.
+🧩 Repository Structure
+
+```graphql
+.
+├── quizzes/                  # Short-answer questions with answer key
+├── essays/                   # Essay-style questions for practice
+├── glossary/                 # Glossary of key terms
+├── dags/                     # Example Airflow DAGs (e.g., weather_etl_pipeline.py)
+├── docker-compose.yml        # Local PostgreSQL + Airflow setup
+└── README.md                 # This guide
+```
+
+## 📖 Short-Answer Quiz
+
+Answer each in 2–3 sentences:
+
+1. What is an ETL pipeline and what do its three components—Extract, Transform, and Load—represent?
+
+2. What is the primary role of Apache Airflow in data engineering?
+
+3. In Airflow, what is a DAG, and what do the terms Directed and Acyclic mean?
+
+4. What is Astro (Astronomer.io), and how does it relate to Airflow?
+
+5. What are Airflow Hooks, and which two were used in this project?
+
+6. Describe the three main tasks in the weather_etl_pipeline DAG.
+
+7. How was PostgreSQL managed locally, and why was docker-compose.yml necessary?
+
+8. Which two Airflow connections were required for this pipeline, and what did they contain?
+
+9. How was the loaded data verified in PostgreSQL?
+
+10. What are the two primary Astro CLI commands to initialize and start a project?
+
+👉 Full Answer Key is included here[./quizzes/answer_key.md]
+.
+
+## 📝 Essay Questions
+
+For deeper understanding, write essay-style answers:
+
+1. Lifecycle of a data science project and the role of ETL pipelines
+
+2. Detailed explanation of DAGs in Airflow with the weather pipeline example
+
+3. How Airflow, Astro, and Docker work together for reproducible environments
+
+4. Step-by-step walkthrough of the ETL_weather.py DAG construction
+
+5. Importance of configuration in pipeline execution and troubleshooting
+
+## 📘 Glossary of Key Terms
+
+A complete glossary is provided in glossary.md
+.
+
+Examples:
+
+- DAG (Directed Acyclic Graph): Core workflow definition in Airflow.
+
+- Hook: Standardized way in Airflow to connect to external systems.
+
+- Astro CLI: Command-line tool for managing Airflow projects.
+
+- ETL: Extract, Transform, Load data pipeline.
+
+## ⚙️ Getting Started
+
+1. Install Astro CLI: Installation Guide
+
+2. Initialize Project
+
+```bash
+astro dev init
+```
+
+Start Local Environment
+
+```bash
+astro dev start
+```
+
+Access Airflow UI
+
+Navigate to: http://localhost:8080
+
+Default user/pass: admin / admin
+
+Run the DAG
+
+Enable weather_etl_pipeline in the Airflow UI
+
+Monitor task execution
+
+Verify Data in PostgreSQL
+
+Connect via DBeaver or psql
+
+Run:
+
+```sql
+SELECT * FROM weather_data;
+```
+
+## 📦 Tech Stack
+
+- Python (Airflow DAGs)
+
+- Apache Airflow
+
+- Astro CLI
+
+- Docker + docker-compose
+
+- PostgreSQL
+
+- Open-Meteo API (data source)
+
+## 🎯 Who Is This For?
+
+This repo is ideal for:
+
+- Aspiring Data Engineers learning Airflow and ETL basics
+
+- Students preparing for data engineering interviews
+
+- Practitioners who want a quick, reproducible setup for Airflow + PostgreSQL
+
+## 📜 License
+
+This project is for educational purposes only. Feel free to fork, study, and practice.
